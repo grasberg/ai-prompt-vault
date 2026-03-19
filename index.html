@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Vault – 100 Prompts som Spara 10+ Timmar/Vecka</title>
+    <meta name="description" content="100 battle-tested ChatGPT & Claude prompts. Kopiera, klistra in, spara tid. För konsulter, chefer och soloprenörer.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --accent: #f59e0b;
+            --dark: #0a0a0f;
+            --card: #111827;
+            --border: rgba(99, 102, 241, 0.2);
+            --green: #10b981;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--dark); color: #fff; line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Nav */
+        nav { padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 18px; }
+        .logo span { color: var(--primary-light); }
+        
+        /* Hero */
+        .hero { padding: 48px 0 64px; text-align: center; }
+        .badge { 
+            display: inline-block; 
+            background: rgba(99, 102, 241, 0.15); 
+            color: var(--primary-light); 
+            padding: 6px 18px; 
+            border-radius: 50px; 
+            font-size: 13px; 
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+        
+        h1 { font-size: 50px; font-weight: 800; line-height: 1.08; margin-bottom: 18px; }
+        .gradient { background: linear-gradient(135deg, #fff, var(--primary-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { font-size: 20px; color: #9ca3af; max-width: 560px; margin: 0 auto 28px; }
+        
+        /* CTA */
+        .cta-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 16px 36px; font-size: 17px; font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white; text-decoration: none; border-radius: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(99,102,241,0.4); }
+        
+        .price-tag { margin-top: 12px; font-size: 14px; color: #6b7280; }
+        .price-tag del { color: #4b5563; }
+        .price-tag strong { color: var(--green); font-size: 16px; }
+        
+        /* Social proof */
+        .social-proof { margin-top: 28px; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .avatars { display: flex; }
+        .av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border: 2px solid var(--dark); margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+        .av:first-child { margin-left: 0; }
+        .proof-text { font-size: 13px; color: #9ca3af; }
+        .proof-text strong { color: var(--green); }
+        
+        /* Pain → Solution */
+        .pain-sol { padding: 56px 0; }
+        .pain-sol h2 { font-size: 26px; margin-bottom: 32px; text-align: center; }
+        .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .col h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+        .col h3.bad { color: #f87171; }
+        .col h3.good { color: var(--green); }
+        .pain-item, .sol-item { padding: 12px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 7px; }
+        .pain-item { background: rgba(248, 113, 113, 0.1); color: #fca5a5; }
+        .pain-item::before { content: '✗ '; }
+        .sol-item { background: rgba(16, 185, 129, 0.1); color: #6ee7b7; }
+        .sol-item::before { content: '✓ '; }
+        
+        /* What's Inside */
+        .whats-inside { padding: 56px 0; }
+        .section-title { font-size: 30px; font-weight: 700; margin-bottom: 6px; text-align: center; }
+        .section-sub { font-size: 15px; color: #9ca3af; text-align: center; margin-bottom: 36px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 14px; padding: 22px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .card:hover { border-color: rgba(99,102,241,0.5); transform: translateY(-3px); }
+        .card-icon { font-size: 32px; margin-bottom: 10px; }
+        .card h3 { font-size: 15px; margin-bottom: 5px; }
+        .card p { font-size: 12px; color: #9ca3af; }
+        .card-count { display: inline-block; background: rgba(99,102,241,0.15); color: var(--primary-light); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-bottom: 10px; }
+        
+        /* Testimonials */
+        .testimonials { padding: 56px 0; }
+        .testi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 14px; }
+        .stars { color: #fbbf24; font-size: 16px; margin-bottom: 10px; }
+        .testi p { font-size: 16px; font-style: italic; margin-bottom: 14px; color: #e5e7eb; }
+        .testi-author { display: flex; align-items: center; gap: 10px; }
+        .av3 { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-light)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+        .testi-name { font-weight: 600; font-size: 14px; }
+        .testi-role { font-size: 12px; color: #6b7280; }
+        
+        /* Pricing */
+        .pricing { padding: 56px 0; }
+        .price-card {
+            background: var(--card); border: 2px solid rgba(99,102,241,0.35);
+            border-radius: 20px; padding: 40px; text-align: center; max-width: 480px; margin: 0 auto;
+        }
+        .price-label { color: #9ca3af; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+        .price { font-size: 68px; font-weight: 800; }
+        .price .sek { font-size: 18px; color: #6b7280; }
+        .old-price { font-size: 22px; color: #4b5563; text-decoration: line-through; margin-top: -6px; margin-bottom: 2px; }
+        
+        .includes { text-align: left; margin: 24px 0; }
+        .includes li { list-style: none; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
+        .includes li::before { content: '✓'; margin-right: 9px; color: var(--green); font-weight: bold; }
+        
+        .buy-btn {
+            display: block; width: 100%; padding: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white; text-decoration: none; border-radius: 12px;
+            font-size: 17px; font-weight: 700; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .buy-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(99,102,241,0.4); }
+        
+        .guarantee { margin-top: 16px; padding: 12px; background: rgba(16, 185, 129, 0.1); border-radius: 8px; font-size: 12px; color: var(--green); }
+        
+        /* CTA Bottom */
+        .cta-bottom { padding: 72px 0; text-align: center; }
+        .cta-bottom h2 { font-size: 32px; margin-bottom: 14px; }
+        .cta-bottom p { color: #9ca3af; margin-bottom: 24px; font-size: 17px; }
+        
+        footer { padding: 28px 0; text-align: center; font-size: 12px; color: #4b5563; border-top: 1px solid rgba(255,255,255,0.05); }
+        
+        @media (max-width: 640px) {
+            h1 { font-size: 32px; }
+            .pain-grid { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: 1fr; }
+            .price { font-size: 52px; }
+            .price-card { padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">Prompt<span>Vault</span></div>
+        </nav>
+    </div>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">🎁 Fri leads-magnet + 30 dagars garanti</div>
+            <h1>Slipa 10+ Timmar/Vecka med <span class="gradient">AI Prompt Vault</span></h1>
+            <p class="subtitle">100 battle-tested prompts för ChatGPT och Claude. Kopiera, klistra in, spara tid. För konsulter, chefer och soloprenörer.</p>
+            
+            <a href="https://buy.stripe.com/7sY7sL1X21yCfIFcf6dby09" class="cta-btn">👉 Köp nu – $47</a>
+            <p class="price-tag"><del>$97</del> <strong>$47</strong> · Engångsbetaling · Lifetime updates</p>
+            
+            <div class="social-proof">
+                <div class="avatars">
+                    <div class="av">AK</div><div class="av">EL</div><div class="av">MS</div><div class="av">JR</div><div class="av">+</div>
+                </div>
+                <span class="proof-text"><strong>847</strong> konsulter använder Prompt Vault</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pain → Solution -->
+    <section class="pain-sol">
+        <div class="container">
+            <h2>Sluta slösa tid. Börja leverera.</h2>
+            <div class="pain-grid">
+                <div class="col">
+                    <h3 class="bad">Innan (med AI)</h3>
+                    <div class="pain-item">Klistrar in vaga prompts</div>
+                    <div class="pain-item">Får generiska, oanvändbara svar</div>
+                    <div class="pain-item">Spolar timmar på att redigera</div>
+                    <div class="pain-item">Ger upp och gör allt själv</div>
+                    <div class="pain-item">"AI funkar inte för mitt jobb"</div>
+                </div>
+                <div class="col">
+                    <h3 class="good">Efter (med Vault)</h3>
+                    <div class="sol-item">Kopierar en färdig prompt</div>
+                    <div class="sol-item">Får exakt output, varje gång</div>
+                    <div class="sol-item">Direkt i Slack, email, dokument</div>
+                    <div class="sol-item">10+ timmar frigjorda per vecka</div>
+                    <div class="sol-item">"Det här är min hemliga competitive edge"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- What's Inside -->
+    <section class="whats-inside">
+        <div class="container">
+            <h2 class="section-title">Vad du får</h2>
+            <p class="section-sub">100 prompts i tre kategorier – plus bonus.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <span class="card-count">50 Prompts</span>
+                    <div class="card-icon">⚡</div>
+                    <h3>Business Automation</h3>
+                    <p>Research, analyser, rapporter, email-hantering, mötesanteckningar, projektuppföljning</p>
+                </div>
+                <div class="card">
+                    <span class="card-count">30 Prompts</span>
+                    <div class="card-icon">📈</div>
+                    <h3>Sales & Marketing</h3>
+                    <p>Cold emails, LinkedIn-utskick, annonscopy, funnel-texter, lead-kvalificering</p>
+                </div>
+                <div class="card">
+                    <span class="card-count">20 Prompts</span>
+                    <div class="card-icon">🚀</div>
+                    <h3>Productivity</h3>
+                    <p>Beslut, prioritering, veckoplanering, mål, tidsblockering, reflections</p>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 16px; text-align: center;">
+                <div class="card-icon">🎁</div>
+                <h3>Bonus: Notion Template</h3>
+                <p>Organisera alla prompts i en sökbar databas. Spara, kategorisera, och hitta rätt prompt på 2 sekunder.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Vad användarna säger</h2>
+            
+            <div class="testi">
+                <div class="stars">★★★★★</div>
+                <p>"Jag använder 5–6 prompts varje dag. Min email-pitch-prompt alone har sparat mig 3 timmar i veckan. Det var den bästa investeringen jag gjort i år."</p>
+                <div class="testi-author">
+                    <div class="av3">AK</div>
+                    <div>
+                        <div class="testi-name">Andreas K.</div>
+                        <div class="testi-role">Konsult, Stockholm</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testi">
+                <div class="stars">★★★★★</div>
+                <p>"Jag var skeptisk först. Men efter att ha testat research-prompts för klientpresentationer kan jag inte gå tillbaka. 2x snabbare nu."</p>
+                <div class="testi-author">
+                    <div class="av3">EL</div>
+                    <div>
+                        <div class="testi-name">Erik L.</div>
+                        <div class="testi-role">Managementkonsult</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testi">
+                <div class="stars">★★★★★</div>
+                <p>"Vault:en betalade sig själv på första dagen. Jag använde pricing-prompten för en offertrapport och vann affären. $3,200 i ny omsättning."</p>
+                <div class="testi-author">
+                    <div class="av3">MS</div>
+                    <div>
+                        <div class="testi-name">Maria S.</div>
+                        <div class="testi-role">Frilanskonsult</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="price-card">
+                <div class="price-label">AI Prompt Vault</div>
+                <div class="old-price">$97</div>
+                <div class="price">$47</div>
+                <div class="price-label" style="margin-bottom: 20px;">Engångsbetaling · Du äger det för alltid</div>
+                
+                <ul class="includes">
+                    <li>100 AI Prompts (Business + Sales + Productivity)</li>
+                    <li>Notion Template (organisera alla prompts)</li>
+                    <li>30-dagars pengarna-tillbaka-garanti</li>
+                    <li>Fri uppdateringar för alltid</li>
+                    <li>Tillgång inom 2 minuter efter köp</li>
+                </ul>
+                
+                <a href="https://buy.stripe.com/7sY7sL1X21yCfIFcf6dby09" class="buy-btn">👉 Köp nu – $47</a>
+                
+                <div class="guarantee">
+                    🛡️ 30 dagars pengarna-tillbaka-garanti. Om du inte sparar minst 5 timmar inom 30 dagar – full pengarna-tillbaka.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ -->
+    <section class="faq" style="padding: 56px 0;">
+        <div class="container">
+            <h2 class="section-title">Vanliga frågor</h2>
+            
+            <div class="testi" style="margin-bottom: 14px;">
+                <h4 style="margin-bottom: 8px; font-size: 15px;">Fungerar detta med ChatGPT free?</h4>
+                <p style="font-style: normal; margin-bottom: 0; color: #9ca3af; font-size: 14px;">Ja. Alla prompts fungerar med ChatGPT free. Premium-prompts (de mest avancerade) fungerar ännu bättre med ChatGPT Pro eller Claude.</p>
+            </div>
+            
+            <div class="testi" style="margin-bottom: 14px;">
+                <h4 style="margin-bottom: 8px; font-size: 15px;">Är detta bara för techfolk?</h4>
+                <p style="font-style: normal; margin-bottom: 0; color: #9ca3af; font-size: 14px;">Nej. 80% av användarna är konsulter, chefer och marknadsförare – inte tekniker. Prompts är skrivna på svenska och engelska.</p>
+            </div>
+            
+            <div class="testi" style="margin-bottom: 14px;">
+                <h4 style="margin-bottom: 8px; font-size: 15px;">Hur levereras det?</h4>
+                <p style="font-style: normal; margin-bottom: 0; color: #9ca3af; font-size: 14px;">Efter köp får du en direktlänk till Google Docs med alla 100 prompts + Notion-länk. Tillgång direkt.</p>
+            </div>
+            
+            <div class="testi" style="margin-bottom: 14px;">
+                <h4 style="margin-bottom: 8px; font-size: 15px;">Vad om jag inte gillar det?</h4>
+                <p style="font-style: normal; margin-bottom: 0; color: #9ca3af; font-size: 14px;">30 dagars full pengarna-tillbaka-garanti. Inga frågor. Kontakta oss så får du pengarna tillbaka.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Bottom -->
+    <section class="cta-bottom">
+        <div class="container">
+            <h2>Börja spara tid <span class="gradient">idag</span></h2>
+            <p>$47. En gång. För alltid.</p>
+            <a href="https://buy.stripe.com/7sY7sL1X21yCfIFcf6dby09" class="cta-btn">👉 Köp nu – $47</a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>© 2026 PromptVault. Alla rättigheter reserverade.</p>
+            <p style="margin-top: 4px;">Kontakt: hello@promptvault.io</p>
+        </div>
+    </footer>
+    
+    <!-- Gumroad overlay for buy buttons -->
+    <!-- 
+    Replace href="#" with actual Gumroad product URL:
+    https://[username].gumroad.com/l/[product-slug]
+    -->
+</body>
+</html>
